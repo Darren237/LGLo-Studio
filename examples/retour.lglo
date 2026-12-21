@@ -1,0 +1,13 @@
+debut
+    fonction signe(x : entier) : entier
+    debut
+        si x > 0 alors
+            retourne 1;
+        fin_si
+        si x < 0 alors
+            retourne 0 - 1;
+        fin_si
+        retourne 0;
+    fin
+    ecrire(signe(4));
+fin

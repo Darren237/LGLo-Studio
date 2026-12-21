@@ -1,0 +1,17 @@
+debut
+    var x, y : entier;
+
+    fonction incrementer(n : entier) : entier
+    debut
+        retourne n + 1;
+    fin
+
+    procedure afficherValeur(valeur : entier)
+    debut
+        ecrire(valeur);
+    fin
+
+    lire(x);
+    y <-- incrementer(x);
+    afficherValeur(y);
+fin

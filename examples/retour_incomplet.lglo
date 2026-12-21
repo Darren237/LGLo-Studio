@@ -1,0 +1,8 @@
+debut
+    fonction positif(x : entier) : bool
+    debut
+        si x > 0 alors
+            retourne vrai;
+        fin_si
+    fin
+fin

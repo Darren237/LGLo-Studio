@@ -1,0 +1,16 @@
+LGLo Studio 0.5.0 | Windows 64 bits | Darren Mpacko Ngole
+
+1. Extrayez le dossier complet dans un emplacement accessible en écriture.
+2. Vérifiez que Python 3.10+ et GCC pour Windows (MSYS2 UCRT64) sont dans
+   le PATH. Python placé à côté de gcc.exe est détecté automatiquement.
+3. Double-cliquez sur LGLo Studio.cmd puis gardez la fenêtre ouverte.
+4. Appuyez sur F5 dans factorielle.lglo pour afficher 120.
+5. Ouvrez somme.lglo et appuyez sur F5. Entrez 8 puis 13 dans la console
+   en validant chaque saisie par Entrée. Le programme affiche 21.
+
+Le compilateur LGLo et l'interface sont inclus. Les outils de reconstruction
+Flex, Bison et Node.js sont inutiles pour cette distribution.
+Exécutez uniquement du code de confiance. Les programmes s'exécutent sous
+votre compte Windows. Enregistrez vos fichiers avec Ctrl + S.
+Pour fermer le serveur local, appuyez sur Ctrl + C dans la fenêtre de commande.
+Consultez docs/Studio.md pour le guide et studio/THIRD-PARTY.txt pour les licences.

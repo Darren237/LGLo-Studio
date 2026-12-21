@@ -1,0 +1,40 @@
+debut
+    var x, y : entier;
+    var z : reel;
+    var ok : bool;
+    const UN = 1;
+    const FLAG = vrai;
+
+    fonction incrementer(a : entier) : entier
+    debut
+        retourne a + UN;
+    fin
+
+    procedure afficherEtat(valeur : entier, visible : bool)
+    debut
+        si visible alors
+            ecrire(valeur, visible);
+        fin_si
+    fin
+
+    procedure neRienFaire()
+    debut
+    fin
+
+    x <-- 0;
+    y <-- incrementer(x);
+    z <-- y + 2.5;
+    ok <-- FLAG;
+
+    si ok == vrai alors
+        ecrire(x, y, z, ok);
+    fin_si
+
+    tantque y < 3 faire
+        afficherEtat(y, ok);
+        y <-- incrementer(y);
+    fin_tantque
+
+    neRienFaire();
+    ecrire();
+fin

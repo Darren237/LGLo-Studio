@@ -1,0 +1,688 @@
+[
+  {
+    "id": 1,
+    "name": "Point-virgule rétabli dans la déclaration",
+    "group": "Référence",
+    "code": 0,
+    "source": "debut\n    var x, y : entier;\n    \nfin\n",
+    "diagnostics": []
+  },
+  {
+    "id": 2,
+    "name": "Programme valide fourni",
+    "group": "Référence",
+    "code": 0,
+    "source": "debut\n    var x, y : entier;\n    var z : reel;\n    var ok : bool;\n    const UN = 1;\n    const FLAG = vrai;\n\n    fonction incrementer(a : entier) : entier\n    debut\n        retourne a + UN;\n    fin\n\n    procedure afficherEtat(valeur : entier, visible : bool)\n    debut\n        si visible alors\n            ecrire(valeur, visible);\n        fin_si\n    fin\n\n    procedure neRienFaire()\n    debut\n    fin\n\n    x <-- 0;\n    y <-- incrementer(x);\n    z <-- y + 2.5;\n    ok <-- FLAG;\n\n    si ok == vrai alors\n        ecrire(x, y, z, ok);\n    fin_si\n\n    tantque y < 3 faire\n        afficherEtat(y, ok);\n        y <-- incrementer(y);\n    fin_tantque\n\n    neRienFaire();\n    ecrire();\nfin\n",
+    "diagnostics": []
+  },
+  {
+    "id": 3,
+    "name": "Erreurs sémantiques fournies",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut\n    var x : entier;\n    const LIMITE = 2;\n\n    fonction f(a : entier) : entier\n    debut\n        retourne vrai;\n    fin\n\n    procedure p()\n    debut\n        retourne 1;\n    fin\n\n    x <-- LIMITE;\n    LIMITE <-- 3;\n    y <-- 1;\n    p(1);\n    x <-- f(vrai);\n    si x alors\n    fin_si\nfin\n",
+    "diagnostics": [
+      "T11",
+      "T09",
+      "T03",
+      "T01",
+      "T06",
+      "T07",
+      "T08"
+    ],
+    "locations": [
+      "7:9",
+      "12:9",
+      "16:5",
+      "17:5",
+      "18:5",
+      "19:13",
+      "20:8"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Affectation",
+    "group": "Référence",
+    "code": 0,
+    "source": "debut\nvar x : entier; x <-- 4;\nfin\n",
+    "diagnostics": []
+  },
+  {
+    "id": 5,
+    "name": "Conversion entier vers réel",
+    "group": "Référence",
+    "code": 0,
+    "source": "debut\nvar x : reel; x <-- 3;\nfin\n",
+    "diagnostics": []
+  },
+  {
+    "id": 6,
+    "name": "Affectation booléenne",
+    "group": "Référence",
+    "code": 0,
+    "source": "debut\nvar x : bool; x <-- vrai;\nfin\n",
+    "diagnostics": []
+  },
+  {
+    "id": 7,
+    "name": "Boucle",
+    "group": "Référence",
+    "code": 0,
+    "source": "debut\nvar x : entier; x <-- 1; tantque x < 4 faire x <-- x + 1; fin_tantque\nfin\n",
+    "diagnostics": []
+  },
+  {
+    "id": 8,
+    "name": "Variable inconnue",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut\nx <-- 1;\nfin\n",
+    "diagnostics": [
+      "T01"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Double déclaration",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut\nvar x : entier; var x : reel;\nfin\n",
+    "diagnostics": [
+      "T02"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Constante modifiée",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut\nconst MAX = 2; MAX <-- 4;\nfin\n",
+    "diagnostics": [
+      "T03"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Type incompatible",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut\nvar x : entier; x <-- faux;\nfin\n",
+    "diagnostics": [
+      "T04"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Condition non booléenne",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut\nsi 2 alors fin_si\nfin\n",
+    "diagnostics": [
+      "T08"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Retour hors fonction",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut\nretourne 2;\nfin\n",
+    "diagnostics": [
+      "T09"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Point-virgule absent",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut\nvar x : entier\nfin\n",
+    "diagnostics": [
+      "S01"
+    ],
+    "locations": [
+      "3:1"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Caractère inconnu",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut\nvar x : entier; x <-- 3@;\nfin\n",
+    "diagnostics": [
+      "L01"
+    ],
+    "locations": [
+      "2:24"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Fonction avec appel correct",
+    "group": "Référence",
+    "code": 0,
+    "source": "debut\nfonction f(x : entier) : entier debut retourne x; fin ecrire(f(1));\nfin\n",
+    "diagnostics": []
+  },
+  {
+    "id": 17,
+    "name": "Nombre d’arguments incorrect",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut\nfonction f(x : entier) : entier debut retourne x; fin ecrire(f());\nfin\n",
+    "diagnostics": [
+      "T06"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Fonction sans retour",
+    "group": "Règles phase 2",
+    "code": 1,
+    "source": "debut fonction f(x : entier) : entier debut fin fin",
+    "diagnostics": [
+      "T10"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Portée du paramètre",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut fonction f(x : entier) : entier debut retourne x; fin ecrire(x); fin",
+    "diagnostics": [
+      "T01"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Type de paramètre",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut fonction f(x : entier) : entier debut retourne x; fin ecrire(f(vrai)); fin",
+    "diagnostics": [
+      "T07"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Réel vers entier",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut var x : entier; x <-- 3.1; fin",
+    "diagnostics": [
+      "T04"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Procédure dans une expression",
+    "group": "Référence",
+    "code": 1,
+    "source": "debut procedure p() debut fin ecrire(p()); fin",
+    "diagnostics": [
+      "T05"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Bloc principal vide",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut  fin",
+    "diagnostics": []
+  },
+  {
+    "id": 24,
+    "name": "Branche vide",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut si vrai alors fin_si fin",
+    "diagnostics": []
+  },
+  {
+    "id": 25,
+    "name": "Boucle vide",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut tantque faux faire fin_tantque fin",
+    "diagnostics": []
+  },
+  {
+    "id": 26,
+    "name": "Procédure vide appelée",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut procedure p() debut fin p(); fin",
+    "diagnostics": []
+  },
+  {
+    "id": 27,
+    "name": "Sortie sans argument",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut ecrire(); fin",
+    "diagnostics": []
+  },
+  {
+    "id": 28,
+    "name": "Lecture de deux variables",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut var a,b : entier; lire(a,b); fin",
+    "diagnostics": []
+  },
+  {
+    "id": 29,
+    "name": "Commentaire après expression",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut ecrire(1); // @ ignoré\n fin",
+    "diagnostics": []
+  },
+  {
+    "id": 30,
+    "name": "Parenthèses et priorité syntaxique",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut ecrire((1 + 2) * 3, 2 + 3 * 4); fin",
+    "diagnostics": []
+  },
+  {
+    "id": 31,
+    "name": "Comparaisons mixtes",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut ecrire(1 < 2.0, 2.0 >= 2, 1 != 0, vrai == faux); fin",
+    "diagnostics": []
+  },
+  {
+    "id": 32,
+    "name": "Fonction récursive",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut fonction f(x : entier) : entier debut retourne f(x); fin ecrire(f(1)); fin",
+    "diagnostics": []
+  },
+  {
+    "id": 33,
+    "name": "Fonction imbriquée",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut fonction f(a : entier) : entier debut fonction g() : entier debut retourne a; fin retourne g(); fin ecrire(f(2)); fin",
+    "diagnostics": []
+  },
+  {
+    "id": 34,
+    "name": "Variable locale après retour de portée",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut var a : entier; procedure p() debut var a : bool; a <-- vrai; fin a <-- 2; fin",
+    "diagnostics": []
+  },
+  {
+    "id": 35,
+    "name": "Appel avec promotion",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut procedure p(a : reel) debut fin p(2); fin",
+    "diagnostics": []
+  },
+  {
+    "id": 36,
+    "name": "Retour avec promotion",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut fonction f() : reel debut retourne 2; fin fin",
+    "diagnostics": []
+  },
+  {
+    "id": 37,
+    "name": "Identificateur préfixé par mot clé",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut var debutant : entier; debutant <-- 1; fin",
+    "diagnostics": []
+  },
+  {
+    "id": 38,
+    "name": "Paramètres de même nom",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut procedure p(a : entier,a : reel) debut fin fin",
+    "diagnostics": [
+      "T02"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Nom local identique au paramètre",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut procedure p(a : entier) debut var a : bool; fin fin",
+    "diagnostics": [
+      "T02"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Déclaration après instruction",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut ecrire(1); var n : entier; fin",
+    "diagnostics": [
+      "S01"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Lecture dans constante",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut const x = 1; lire(x); fin",
+    "diagnostics": [
+      "T03"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Lecture inconnue",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut lire(inconnu); fin",
+    "diagnostics": [
+      "T01"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Lecture vide",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut lire(); fin",
+    "diagnostics": [
+      "S01"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Retour dans procédure",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut procedure p() debut retourne 1; fin fin",
+    "diagnostics": [
+      "T09"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Retour de type incompatible",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut fonction f() : entier debut retourne faux; fin fin",
+    "diagnostics": [
+      "T11"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Variable appelée",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut var x : entier; x(); fin",
+    "diagnostics": [
+      "T05"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Lecture depuis procédure",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut procedure p() debut fin lire(p); fin",
+    "diagnostics": [
+      "T03"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Affectation à une fonction",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut fonction f() : entier debut retourne 2; fin f <-- 1; fin",
+    "diagnostics": [
+      "T03"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Comparaison booléen entier",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut ecrire(vrai == 1); fin",
+    "diagnostics": [
+      "T13"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Ordre entre booléens",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut ecrire(faux < vrai); fin",
+    "diagnostics": [
+      "T13"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Calcul sur booléen",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut ecrire(1 + vrai); fin",
+    "diagnostics": [
+      "T12"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Boucle avec condition entière",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut tantque 2 faire fin_tantque fin",
+    "diagnostics": [
+      "T08"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Virgule finale",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut ecrire(1,); fin",
+    "diagnostics": [
+      "S01"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Branche non fermée",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut si vrai alors ecrire(1); fin",
+    "diagnostics": [
+      "S01"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Parenthèse absente",
+    "group": "Grammaire",
+    "code": 1,
+    "source": "debut ecrire(1; fin",
+    "diagnostics": [
+      "S01"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Point-virgule seul",
+    "group": "Grammaire",
+    "code": 0,
+    "source": "debut ; fin",
+    "diagnostics": []
+  },
+  {
+    "id": 57,
+    "name": "Symbole inconnu isolé",
+    "group": "Lexique",
+    "code": 1,
+    "source": "debut @ fin",
+    "diagnostics": [
+      "L01"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Ponctuation parasite en début de nom",
+    "group": "Lexique",
+    "code": 1,
+    "source": "debut var #x : entier; fin",
+    "diagnostics": [
+      "L01"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Caractère parasite dans une somme",
+    "group": "Lexique",
+    "code": 1,
+    "source": "debut ecrire(1$+2); fin",
+    "diagnostics": [
+      "L01"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "Accent dans un nom",
+    "group": "Lexique",
+    "code": 1,
+    "source": "debut var café : entier; ecrire(café); fin",
+    "diagnostics": [
+      "L01",
+      "L01"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "Opérateur négatif unaire",
+    "group": "Règles phase 2",
+    "code": 1,
+    "source": "debut ecrire(-3); fin",
+    "diagnostics": [
+      "S01"
+    ]
+  },
+  {
+    "id": 62,
+    "name": "Retour dans un seul chemin",
+    "group": "Règles phase 2",
+    "code": 1,
+    "source": "debut fonction f(x : bool) : entier debut si x alors retourne 5; fin_si fin fin",
+    "diagnostics": [
+      "T10"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "Division entière vers entier",
+    "group": "Règles phase 2",
+    "code": 0,
+    "source": "debut var i : entier; i <-- 7 / 2; fin",
+    "diagnostics": []
+  },
+  {
+    "id": 64,
+    "name": "Division par zéro littéral",
+    "group": "Règles phase 2",
+    "code": 0,
+    "source": "debut ecrire(1 / 0); fin",
+    "diagnostics": []
+  },
+  {
+    "id": 65,
+    "name": "Variable non initialisée",
+    "group": "Règles phase 2",
+    "code": 0,
+    "source": "debut var a : entier; ecrire(a); fin",
+    "diagnostics": []
+  },
+  {
+    "id": 66,
+    "name": "Constante calculée depuis une variable",
+    "group": "Règles phase 2",
+    "code": 0,
+    "source": "debut var a : entier; const c = a; ecrire(c); fin",
+    "diagnostics": []
+  },
+  {
+    "id": 67,
+    "name": "Appel vers procédure déclarée plus tard",
+    "group": "Règles phase 2",
+    "code": 1,
+    "source": "debut procedure a() debut b(); fin procedure b() debut fin fin",
+    "diagnostics": [
+      "T01"
+    ]
+  },
+  {
+    "id": 68,
+    "name": "Fonction utilisée comme instruction",
+    "group": "Règles phase 2",
+    "code": 1,
+    "source": "debut fonction f() : entier debut retourne 2; fin f(); fin",
+    "diagnostics": [
+      "T05"
+    ]
+  },
+  {
+    "id": 69,
+    "name": "Branche sinon",
+    "group": "Règles phase 2",
+    "code": 1,
+    "source": "debut si vrai alors ecrire(1); sinon ecrire(2); fin_si fin",
+    "diagnostics": [
+      "S01"
+    ]
+  },
+  {
+    "id": 70,
+    "name": "Retour dans une boucle",
+    "group": "Règles phase 2",
+    "code": 1,
+    "source": "debut fonction f() : entier debut tantque faux faire retourne 1; fin_tantque fin fin",
+    "diagnostics": [
+      "T10"
+    ]
+  },
+  {
+    "id": 71,
+    "name": "Paramètre modifiable",
+    "group": "Règles phase 2",
+    "code": 0,
+    "source": "debut procedure p(a : entier) debut a <-- 3; fin fin",
+    "diagnostics": []
+  },
+  {
+    "id": 72,
+    "name": "Comparaison chaînée",
+    "group": "Règles phase 2",
+    "code": 1,
+    "source": "debut ecrire(1 < 2 < 3); fin",
+    "diagnostics": [
+      "T13"
+    ]
+  }
+]

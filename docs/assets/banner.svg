@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="402" viewBox="0 0 1440 402" role="img" aria-labelledby="title desc">
+  <title id="title">LGLo Studio</title>
+  <desc id="desc">The LGLo mark beside a syntax tree for n times factorial of n minus one.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#111420"/><stop offset="1" stop-color="#1a1935"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#7652ef" stop-opacity=".24"/><stop offset="1" stop-color="#7652ef" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.2" fill="#b49bff" opacity=".21"/></pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".7" stop-color="white"/></linearGradient>
+    <mask id="mask"><rect width="1440" height="402" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1440" height="402" rx="26" fill="url(#bg)"/>
+  <ellipse cx="1060" cy="178" rx="400" ry="219" fill="url(#halo)"/>
+  <rect width="1440" height="402" fill="url(#grid)" mask="url(#mask)"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <g transform="translate(75 72) scale(2.66)">
+      <path fill="#bca7ff" d="M17 1 1 18l16 17 5-6-10-11L22 7Z"/>
+      <path fill="#815afe" d="m24 6 11 12-11 12-5-6 5-6-5-6Z"/>
+    </g>
+    <text x="195" y="154" fill="#f4f5ff" font-size="96" font-weight="700" letter-spacing="-5">LGLo<tspan fill="#c1afff" font-weight="400"> Studio</tspan></text>
+    <text x="81" y="223" fill="#d1d5eb" font-size="31">French syntax. Native code.</text>
+    <path d="M82 265H655" stroke="#3b4059"/>
+    <g font-size="21" font-family="Consolas,monospace">
+      <text x="82" y="319" fill="#bab2ec">ecrire<tspan fill="#ebeefd">(</tspan><tspan fill="#6de2bd">factorielle</tspan><tspan fill="#ebeefd">(</tspan><tspan fill="#ffbf86">5</tspan><tspan fill="#ebeefd">));</tspan></text>
+      <text x="517" y="319" fill="#a6a7bf">→<tspan fill="#6de2bd"> 120</tspan></text>
+    </g>
+    <g stroke="#8975d7" stroke-width="2.5" fill="none">
+      <path d="M995 94C995 137 868 106 868 155M995 94C995 137 1121 106 1121 155M1121 205V233M1121 279C1121 311 1034 286 1034 323M1121 279C1121 311 1208 286 1208 323"/>
+    </g>
+    <g text-anchor="middle" font-size="25" font-family="Consolas,monospace" stroke-width="2">
+      <rect x="952" y="39" width="86" height="55" rx="16" fill="#40336c" stroke="#be9fff"/><text x="995" y="79" font-size="37" fill="#d4bbff">×</text>
+      <rect x="832" y="155" width="72" height="50" rx="15" fill="#382e30" stroke="#ffbc87"/><text x="868" y="187" fill="#ffbc87">n</text>
+      <rect x="1002" y="155" width="238" height="50" rx="15" fill="#183644" stroke="#66dfbd"/><text x="1121" y="187" fill="#78ecca">factorielle()</text>
+      <rect x="1085" y="233" width="72" height="46" rx="14" fill="#40336c" stroke="#be9fff"/><text x="1121" y="265" fill="#d4bbff">−</text>
+      <rect x="998" y="323" width="72" height="46" rx="14" fill="#382e30" stroke="#ffbc87"/><text x="1034" y="354" fill="#ffbc87">n</text>
+      <rect x="1172" y="323" width="72" height="46" rx="14" fill="#382e30" stroke="#ffbc87"/><text x="1208" y="354" fill="#ffbc87">1</text>
+    </g>
+  </g>
+</svg>

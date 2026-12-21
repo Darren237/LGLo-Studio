@@ -1,0 +1,11 @@
+debut
+    fonction factorielle(n : entier) : entier
+    debut
+        si n <= 1 alors
+            retourne 1;
+        fin_si
+        retourne n * factorielle(n - 1);
+    fin
+
+    ecrire(factorielle(5));
+fin

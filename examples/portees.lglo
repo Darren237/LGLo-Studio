@@ -1,0 +1,16 @@
+debut
+    var compteur : entier;
+    fonction calcul(base : entier) : entier
+    debut
+        var compteur : entier;
+        procedure ajouter(n : entier)
+        debut
+            compteur <-- compteur + n;
+        fin
+        compteur <-- base;
+        ajouter(7);
+        retourne compteur;
+    fin
+    compteur <-- 100;
+    ecrire(calcul(3), compteur);
+fin

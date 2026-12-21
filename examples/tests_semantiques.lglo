@@ -1,0 +1,22 @@
+debut
+    var x : entier;
+    const LIMITE = 2;
+
+    fonction f(a : entier) : entier
+    debut
+        retourne vrai;
+    fin
+
+    procedure p()
+    debut
+        retourne 1;
+    fin
+
+    x <-- LIMITE;
+    LIMITE <-- 3;
+    y <-- 1;
+    p(1);
+    x <-- f(vrai);
+    si x alors
+    fin_si
+fin

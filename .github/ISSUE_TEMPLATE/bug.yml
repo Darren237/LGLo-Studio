@@ -1,0 +1,20 @@
+name: Bug report / Anomalie
+description: Report a reproducible issue with LGLo or Studio.
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and minimal LGLo source / Étapes et exemple minimal
+      description: Remove sensitive information. Do not attach executables.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior / Résultat attendu et obtenu
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, compiler and browser versions / Versions du système, compilateur et navigateur

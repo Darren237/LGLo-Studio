@@ -1,0 +1,6 @@
+debut
+    var premier, second : entier;
+    lire(premier);
+    lire(second);
+    ecrire(premier + second);
+fin

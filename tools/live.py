@@ -79,11 +79,13 @@ def execute(exe, emit, seconds=5, idle=90):
                     proc.stdin.write((command + "\n").encode())
                     proc.stdin.flush()
                     waiting = False
+            prompt = False
             try:
                 part = chunks.get(timeout=.05)
                 if not part:
                     break
                 if b"\x1e" in part:
+                    prompt = True
                     waiting = True
                     deadline = time.monotonic() + idle
                     part = part.replace(b"\x1e", b"")
@@ -94,7 +96,6 @@ def execute(exe, emit, seconds=5, idle=90):
                     break
             except queue.Empty:
                 pass
-            prompt = waiting and sent < deadline-idle
             if prompt or now-sent >= (.15 if pending else 1):
                 packet = {"append":pending.decode("utf8","replace")}
                 if prompt:

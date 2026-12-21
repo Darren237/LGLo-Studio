@@ -61,7 +61,7 @@ Inspect the matching `.ast.json`, `.ir.json` and `.c` files in `build/programs/`
 | --- | --- |
 | 97 front-end cases | Lexing, parsing, diagnostics, scopes and AST positions |
 | 22 native scenarios | Generated code, runtime errors and expected compilation failures |
-| 8 Studio tests | Input, cancellation, resource limits and invalid requests |
+| 9 Studio tests | Input, cancellation, resource limits and invalid requests |
 | Edge walkthrough | Extracted bundle, downloads, editing and interactive execution |
 
 [Reproduce the checks](docs/Verification.md) · [Design details (FR)](docs/Phase-3.md) · [Validation report (FR)](docs/Phase-5.md)

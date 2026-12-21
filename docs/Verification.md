@@ -37,3 +37,5 @@ The test creates a temporary browser profile and writes screenshots into the ext
 ## Vérification en français
 
 Les commandes ci-dessus reconstruisent Studio, contrôlent la documentation et lancent les tests natifs et interactifs. Le test Edge cible une copie extraite dans un nouveau dossier. Comparez les empreintes des archives avec SHA256SUMS avant diffusion. La publication reste manuelle. Consultez le [rapport détaillé](Phase-5.md).
+
+The release suite adds a ninth Studio check to the eight in the original validation report. It simulates an input prompt occurring on the same clock tick as process startup.

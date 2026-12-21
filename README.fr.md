@@ -61,7 +61,7 @@ Les fichiers `.ast.json`, `.ir.json` et `.c` correspondants se trouvent dans `bu
 | --- | --- |
 | 97 cas du frontal | Lexique, syntaxe, diagnostics, portées et positions de l’AST |
 | 22 scénarios natifs | Code généré, erreurs d’exécution et refus attendus |
-| 8 tests de Studio | Saisie, arrêt, limites de ressources et requêtes invalides |
+| 9 tests de Studio | Saisie, arrêt, limites de ressources et requêtes invalides |
 | Parcours dans Edge | Archive extraite, téléchargement, édition et exécution interactive |
 
 [Reproduire les tests](docs/Verification.md) · [Conception du compilateur](docs/Phase-3.md) · [Rapport de validation](docs/Phase-5.md)

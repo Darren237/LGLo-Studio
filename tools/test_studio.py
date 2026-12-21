@@ -1,6 +1,7 @@
 """Integration tests against the real native compiler and interactive pipe."""
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import live
@@ -46,6 +47,19 @@ class StudioTests(unittest.TestCase):
     def test_two_reads(self):
         res,out = self.run_live("var a,b:entier; lire(a); ecrire(a); lire(b); ecrire(a+b);",["8","13"])
         self.assertEqual((res["exit"],out),(0,"8\n21\n"))
+
+    def test_same_clock_tick(self):
+        # The prompt and session start can share a clock tick on Windows.
+        import time
+        clock = time.monotonic
+        start = clock()
+        def coarse_clock():
+            now = clock()
+            return start if now - start < 10 else now
+        with patch.object(live, "time") as timer:
+            timer.monotonic.side_effect = coarse_clock
+            res,out = self.run_live("var x:entier; lire(x); ecrire(x);",["17"],idle=1)
+        self.assertEqual((res["exit"],out),(0,"17\n"))
 
     def test_invalid_input(self):
         res,out = self.run_live("var a:entier; lire(a); ecrire(a);",["abc"])

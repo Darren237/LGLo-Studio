@@ -4,6 +4,8 @@
 
 # LGLo Studio
 
+[![Windows CI](https://github.com/Darren237/LGLo-Studio/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Darren237/LGLo-Studio/actions/workflows/quality.yml) · [Downloads](https://github.com/Darren237/LGLo-Studio/releases)
+
 LGLo Studio is a local IDE and compiler for a small language with French keywords. Write a recursive function, inspect its syntax tree, and follow the same program through intermediate instructions and C to a native Windows executable.
 
 I built LGLo as a formal languages project and extended it with a native compiler and a browser-based development environment. **[Darren Mpacko Ngole](https://github.com/Darren237)**

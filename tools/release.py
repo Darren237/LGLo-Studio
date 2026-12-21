@@ -43,7 +43,7 @@ if __name__ == "__main__":
     sums = []
     def package(kind, entries):
         sums.append(bundle(output, kind, entries))
-    shared = ["NOTICE.md","studio/dist","studio/THIRD-PARTY.txt","examples","LGLo Studio.cmd"]
+    shared = ["NOTICE.md","licenses/native","studio/dist","studio/THIRD-PARTY.txt","examples","LGLo Studio.cmd"]
     if sys.platform == "win32":
         frontend()
         tools = ["studio","live","build","compile","emit_c","lower"]

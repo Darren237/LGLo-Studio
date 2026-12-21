@@ -4,6 +4,8 @@
 
 # LGLo Studio
 
+[![Windows CI](https://github.com/Darren237/LGLo-Studio/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Darren237/LGLo-Studio/actions/workflows/quality.yml) · [Téléchargements](https://github.com/Darren237/LGLo-Studio/releases)
+
 LGLo Studio réunit un éditeur et un compilateur pour un langage à mots-clés français. Écrivez une fonction récursive, explorez son arbre syntaxique et suivez sa traduction en instructions intermédiaires, en C puis en programme Windows.
 
 J’ai commencé LGLo dans le cadre d’un projet de théorie des langages. J’ai ensuite développé la compilation native et un environnement de travail local accessible dans le navigateur. **[Darren Mpacko Ngole](https://github.com/Darren237)**
